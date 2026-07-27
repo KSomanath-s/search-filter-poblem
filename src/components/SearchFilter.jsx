@@ -1,19 +1,16 @@
 import React, { useState } from 'react'
+import { useFilter } from '../context/SearchFilterContext';
 
 const SearchFilter = () => {
-    const products = [
-        { id: 1, name: 'iPhone 15 Pro' },
-        { id: 2, name: 'Samsung Galaxy S24' },
-        { id: 3, name: 'MacBook Air M2' },
-        { id: 4, name: 'Sony Headphones' },
-        { id: 5, name: 'Apple Watch' },
-    ];
+
+
 
     const [searchQuery, setSearchQuery] = useState("");
 
-    const filterdItems = products.filter((item) =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase())
-    )
+    const { handleFilter, filterdProducts } = useFilter();
+
+    
+
     return (
         <>
             <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
@@ -23,7 +20,13 @@ const SearchFilter = () => {
                     <input
                         type="text"
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={
+                            (e) => {
+                                setSearchQuery(e.target.value)
+                                handleFilter(e.target.value);
+                            }
+                        }
+
                         placeholder="Search..."
                         className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                     />
@@ -33,10 +36,10 @@ const SearchFilter = () => {
                 {/* List */}
                 <ul className="space-y-2">
                     {
-                        filterdItems.length === 0 ? (
+                        filterdProducts.length === 0 ? (
                             <li className="text-gray-400 text-center text-sm">Product not available this {searchQuery}</li>
                         ) : (
-                            filterdItems.map((item) => {
+                            filterdProducts.map((item) => {
                                 return (
                                     <li
                                         key={item.id}
